@@ -1,0 +1,142 @@
+<Window x:Class="NetworkConnectionAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Анализатор сетевых подключений"
+        Height="700" Width="1000"
+        MinHeight="550" MinWidth="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.35*" MinWidth="260"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="0.65*" MinWidth="400"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="Сетевые интерфейсы" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Обновить"
+                        Command="{Binding RefreshInterfacesCommand}"
+                        Margin="12,0,0,0" Padding="12,4"/>
+            </StackPanel>
+
+            <ListBox ItemsSource="{Binding Interfaces}"
+                     SelectedItem="{Binding SelectedInterface}"
+                     DisplayMemberPath="DisplayName"/>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" Background="#DDD"/>
+
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0" Header="Выбранный интерфейс" Padding="10" Margin="0,0,0,10">
+                <Grid DataContext="{Binding SelectedInterface}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Имя:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Name, FallbackValue=—}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Описание:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Description, FallbackValue=—}" TextWrapping="Wrap" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="IP-адрес:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding IpAddressDisplay, FallbackValue=—}" TextWrapping="Wrap" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Маска подсети:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SubnetMaskDisplay, FallbackValue=—}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="MAC-адрес:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MacAddress, FallbackValue=—}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Состояние:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding StatusDisplay, FallbackValue=—}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Скорость:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SpeedDisplay, FallbackValue=—}" Margin="0,2"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Тип:" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding TypeDisplay, FallbackValue=—}" Margin="0,2"/>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Header="Проверка URL / URI" Padding="10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Text="{Binding UrlInput, UpdateSourceTrigger=PropertyChanged}"
+                             VerticalContentAlignment="Center"
+                             Padding="6,4"
+                             Margin="0,0,8,0"/>
+                    <Button Grid.Column="1"
+                            Content="Анализировать"
+                            Command="{Binding AnalyzeUrlCommand}"
+                            Padding="16,6"
+                            MinWidth="120"/>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="2" Header="История проверенных URL" Padding="10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ListBox Grid.Column="0"
+                             ItemsSource="{Binding History}"
+                             SelectedItem="{Binding SelectedHistoryEntry}"
+                             DisplayMemberPath="DisplayText"
+                             MaxHeight="100"
+                             MouseDoubleClick="HistoryListBox_MouseDoubleClick"/>
+                    <Button Grid.Column="1"
+                            Content="Загрузить"
+                            Command="{Binding LoadFromHistoryCommand}"
+                            Margin="8,0,0,0"
+                            Padding="12,4"
+                            VerticalAlignment="Top"/>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="3" Header="Результаты анализа" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBox Text="{Binding AnalysisOutput, Mode=OneWay}"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             Background="#F8F8F8"
+                             BorderThickness="0"/>
+                </ScrollViewer>
+            </GroupBox>
+
+            <Border Grid.Row="4" Padding="8" Margin="0,10,0,0" CornerRadius="3">
+                <TextBlock Text="{Binding StatusMessage}" FontStyle="Italic"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
